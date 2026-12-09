@@ -309,18 +309,18 @@
         gpsToast: "Abriendo tu aplicación de mapas...",
 
         // Fase 2 - Sección 3: Código de Vestimenta
-        dressTag: "Etiqueta de la Noche",
+        dressTag: "Vestimenta Sugerida",
         dressTitle: "Código de Vestimenta",
         dressSubtitle:
-          "Honrando el orgullo y la elegancia de nuestras raíces oaxaqueñas.",
+          "Honrando nuestras raíces oaxaqueñas · Vestimenta sugerida, no rigurosa.",
         womenTitle: "Damas",
-        womenAttire: "Traje Típico Istmeño de Gala",
+        womenAttire: "Traje Tipo Istmeño (Opcional)",
         womenDesc:
-          "Huipil y enagua bordados de gala, resplandeciendo con el arte y la tradición del Istmo.",
+          "Huipil o vestido con toque istmeño opcional, o bien vestimenta formal con la que te sientas cómoda.",
         menTitle: "Caballeros",
-        menAttire: "Guayabera y Pantalón de Vestir",
+        menAttire: "Guayabera y Pantalón (Opcional)",
         menDesc:
-          "Guayabera formal de manga larga y pantalón de vestir para una velada distinguida.",
+          "Guayabera o camisa formal con pantalón de vestir; lo más importante es que disfrutes cómodo la velada.",
 
         // Social y Regalos: Lluvia de Sobres
         giftsTag: "Muestra de Cariño",
@@ -380,18 +380,18 @@
         gpsToast: "Opening your maps application...",
 
         // Phase 2 - Section 3: Dress Code
-        dressTag: "Evening Attire",
+        dressTag: "Suggested Attire",
         dressTitle: "Dress Code",
         dressSubtitle:
-          "Honoring the pride and elegance of our Oaxacan heritage.",
+          "Honoring our Oaxacan heritage · Suggested attire, not mandatory.",
         womenTitle: "Ladies",
-        womenAttire: "Gala Isthmus Traditional Attire",
+        womenAttire: "Isthmus-Style Attire (Optional)",
         womenDesc:
-          "Embroidered gala huipil and skirt, shining with the artistry and tradition of the Isthmus.",
+          "A huipil or Isthmus-inspired dress is warmly welcomed, or any formal attire you feel comfortable in.",
         menTitle: "Gentlemen",
-        menAttire: "Guayabera & Dress Trousers",
+        menAttire: "Guayabera & Trousers (Optional)",
         menDesc:
-          "Formal long-sleeve guayabera paired with dress trousers for a distinguished evening.",
+          "A guayabera or dress shirt with trousers—most importantly, come comfortable and ready to celebrate.",
 
         // Social & Gifts: Lluvia de Sobres
         giftsTag: "Token of Affection",
@@ -1237,8 +1237,8 @@
 
           const description =
             lang === "es"
-              ? `Acompáñanos a celebrar a ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName} en ${venue.name}. Código de vestimenta: Damas Traje Típico Istmeño de Gala, Caballeros Guayabera y Pantalón de Vestir.`
-              : `Join us to celebrate ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName} at ${venue.name}. Dress code: Ladies Gala Isthmus Traditional Attire, Gentlemen Guayabera & Dress Trousers.`;
+              ? `Acompáñanos a celebrar a ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName} en ${venue.name}. Vestimenta sugerida (no rigurosa): Damas Traje Tipo Istmeño opcional o formal, Caballeros Guayabera o camisa con pantalón de vestir.`
+              : `Join us to celebrate ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName} at ${venue.name}. Suggested attire (optional): Ladies Isthmus-style or formal attire, Gentlemen Guayabera or dress shirt with trousers.`;
 
           const icsContent = [
             "BEGIN:VCALENDAR",
