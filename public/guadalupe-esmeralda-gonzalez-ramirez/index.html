@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50 Aniversario — Guadalupe Esmeralda González Ramírez</title>
+
+  <!-- =====================================================================
+       1. OPEN GRAPH (WHATSAPP / REDES SOCIALES PREVIEW)
+       REGLA ESTRICTA: og:image DEBE ser un enlace absoluto y público que
+       comience con https:// (ej. https://tudominio.com/foto-portada.jpg).
+       Reemplaza [LINK_DE_FOTO_PORTADA.jpg] por tu URL pública real.
+  ====================================================================== -->
+  <meta property="og:title" content="50 Aniversario — Guadalupe Esmeralda González Ramírez" />
+  <meta property="og:description" content="Abre tu invitación y acompáñanos a celebrar el 29 de diciembre de 2026." />
+  <meta property="og:image" content="https://tu-dominio.com/[LINK_DE_FOTO_PORTADA.jpg]" />
+  <meta property="og:url" content="https://baulia.com" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografías de Alta Costura (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#060608',
+            obsidian: '#0E0D12',
+            gold: {
+              light: '#F5E6B3',
+              DEFAULT: '#D4AF37',
+              deep: '#9F7A1C',
+            },
+            istmo: {
+              red: '#D91E36',
+              yellow: '#F4B942',
+              blue: '#1E64B8',
+              green: '#1D8348',
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React 18 + ReactDOM + Babel Standalone (Sin compilador externo) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       ESTILOS BASE Y ANIMACIONES DE ALTA COSTURA (CSS PURO)
+    ====================================================================== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      background-color: #060608;
+      color: #F5E6B3;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Pantalla de carga visual con CSS puro (Desaparece automáticamente cuando React monta en #root) */
+    .pure-css-loader {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #141219 0%, #060608 75%);
+    }
+    .loader-ring {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid rgba(212, 175, 55, 0.2);
+      border-top-color: #D4AF37;
+      border-radius: 50%;
+      animation: spinGold 1s linear infinite;
+    }
+    @keyframes spinGold {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Efecto dorado metálico para el nombre de la festejada */
+    .text-gold-foil {
+      background: linear-gradient(
+        135deg,
+        #BF953F 0%,
+        #FCF6BA 28%,
+        #D4AF37 52%,
+        #FBF5B7 78%,
+        #AA771C 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.28));
+    }
+
+    /* Animaciones suaves de entrada */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-150 { animation-delay: 150ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-500 { animation-delay: 500ms; }
+
+    /* Transición controlada por IntersectionObserver (Fade-in-up de lujo) */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(32px);
+      transition:
+        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Barras del ecualizador flotante */
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #AA771C, #FCF6BA);
+      transition: height 0.25s ease;
+    }
+    .eq-playing .eq-bar-1 { animation: eqBounce 0.85s ease-in-out infinite; }
+    .eq-playing .eq-bar-2 { animation: eqBounce 0.65s ease-in-out 0.15s infinite; }
+    .eq-playing .eq-bar-3 { animation: eqBounce 0.95s ease-in-out 0.3s infinite; }
+    .eq-playing .eq-bar-4 { animation: eqBounce 0.72s ease-in-out 0.1s infinite; }
+
+    /* Brillo sutil en botones principales */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(252, 246, 186, 0.32),
+        transparent
+      );
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+    }
+
+    /* Moneda de oro estilo filigrana istmeña */
+    .gold-coin {
+      background: radial-gradient(
+          circle at 30% 25%,
+          #FFF8CE 0%,
+          #F3D272 24%,
+          #D4AF37 54%,
+          #A67818 84%,
+          #7A5409 100%
+        );
+      box-shadow:
+        0 8px 26px rgba(212, 175, 55, 0.42),
+        0 0 0 1.5px rgba(252, 246, 224, 0.65),
+        inset 0 2px 4px rgba(255, 252, 224, 0.85),
+        inset 0 -3px 6px rgba(92, 59, 6, 0.65);
+    }
+    .coin-engraved-text {
+      color: #422905;
+      text-shadow:
+        0 1px 1px rgba(255, 248, 200, 0.82),
+        0 -0.5px 0.5px rgba(45, 26, 2, 0.45);
+    }
+
+    /* Tarjeta de lujo con brillo sutil en borde */
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(18, 16, 24, 0.92) 0%, rgba(10, 9, 14, 0.96) 100%);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(245, 230, 179, 0.14);
+    }
+
+    /* Indicador sutil de scroll */
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .animate-float-down {
+      animation: floatDown 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-velvet text-gold-light selection:bg-gold/30 selection:text-white">
+  <!-- Contenedor raíz de React con preloader visual en CSS puro (no bloqueante) -->
+  <div id="root">
+    <div class="pure-css-loader" aria-label="Cargando invitación">
+      <div class="loader-ring"></div>
+      <p style="margin-top: 14px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.28em; color: rgba(245, 230, 179, 0.75); text-transform: uppercase;">
+        Cargando Invitación
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APLICACIÓN REACT (FASE 1 + FASE 2 + LLUVIA DE SOBRES + CONFETI)
+  ====================================================================== -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+    /* ---------------------------------------------------------------------
+       CONFIGURACIÓN PRINCIPAL DEL EVENTO (EDITA TUS ENLACES AQUÍ)
+    ---------------------------------------------------------------------- */
+    const EVENT_CONFIG = {
+      honoreeFirstName: "Guadalupe Esmeralda",
+      honoreeLastName: "González Ramírez",
+      // Fecha objetivo: 29 de diciembre de 2026 a las 16:00 horas (Hora Centro de México UTC-6)
+      eventDateISO: "2026-12-29T16:00:00-06:00",
+      venue: {
+        name: "Salón de Eventos Barreños",
+        shortAddress: "Emiliano Zapata 55, Col. Cuauhtémoc",
+        cityState: "96880 Minatitlán, Veracruz",
+        fullAddressQuery: "Salón de Eventos Barreños, Emiliano Zapata 55, Cuauhtémoc, 96880 Minatitlán, Ver.",
+        // Enlace de respaldo únicamente para navegadores de escritorio (iOS y Android usan esquemas nativos)
+        desktopMapsFallback: "https://maps.app.goo.gl/GXJsrBLKHzN9AsFb9",
+        timeLabelEs: "16:00 hrs · 4:00 PM",
+        timeLabelEn: "4:00 PM · 16:00 hrs",
+      },
+      // Reemplaza [LINK_DE_FOTO_PORTADA.jpg] por la URL pública o ruta de tu foto principal
+      coverPhotoUrl: "[LINK_DE_FOTO_PORTADA.jpg]",
+      // Ruta del archivo de audio dentro de public/guadalupe-esmeralda-gonzalez-ramirez/
+      audioSrc: "/guadalupe-esmeralda-gonzalez-ramirez/cancion.mp3",
+      // Enlace directo de confirmación vía WhatsApp API
+      whatsappUrl: "https://wa.me/5219983259885?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20evento.",
+    };
+
+    /* ---------------------------------------------------------------------
+       DICCIONARIO DE TRADUCCIÓN SIMULADO (ES / EN)
+    ---------------------------------------------------------------------- */
+    const TRANSLATIONS = {
+      es: {
+        topTag: "50 Aniversario",
+        celebrateLabel: "Acompáñanos a celebrar a",
+        speciallyFor: "Especialmente para:",
+        openBtn: "Abrir Invitación",
+        musicPause: "Pausar música",
+        musicPlay: "Reproducir música",
+        backToCover: "Volver a la Portada",
+        scrollHint: "Desliza para descubrir",
+
+        // Encabezado Interior
+        interiorWelcome: "50 Aniversario · Con todo nuestro cariño",
+        interiorLead:
+          "Los momentos más hermosos de la vida se vuelven inolvidables cuando se comparten con quienes más queremos. Te esperamos para celebrar juntos.",
+
+        // Fase 2 - Sección 1: Cuenta Regresiva
+        countdownTag: "La Cuenta Regresiva",
+        countdownTitle: "Falta Muy Poco",
+        dateDisplay: "Martes, 29 de Diciembre de 2026",
+        timeDisplay: "4:00 PM",
+        days: "Días",
+        hours: "Horas",
+        minutes: "Minutos",
+        seconds: "Segundos",
+        eventArrived: "¡Llegó el Gran Día!",
+        eventArrivedSub: "Gracias por acompañarnos en esta noche inolvidable.",
+
+        // Fase 2 - Sección 2: Ubicación y Recepción
+        locationTag: "Lugar & Recepción",
+        locationTitle: "Dónde Celebraremos",
+        receptionBadge: "Recepción",
+        gpsBtn: "Ver Ubicación / GPS",
+        calendarBtn: "Agregar al Calendario",
+        calendarToast: "Archivo de calendario (.ics) descargado con éxito.",
+        gpsToast: "Abriendo tu aplicación de mapas...",
+
+        // Fase 2 - Sección 3: Código de Vestimenta
+        dressTag: "Etiqueta de la Noche",
+        dressTitle: "Código de Vestimenta",
+        dressSubtitle:
+          "Honrando el orgullo y la elegancia de nuestras raíces oaxaqueñas.",
+        womenTitle: "Damas",
+        womenAttire: "Traje Típico Istmeño de Gala",
+        womenDesc:
+          "Huipil y enagua bordados de gala, resplandeciendo con el arte y la tradición del Istmo.",
+        menTitle: "Caballeros",
+        menAttire: "Guayabera y Pantalón de Vestir",
+        menDesc:
+          "Guayabera formal de manga larga y pantalón de vestir para una velada distinguida.",
+
+        // Social y Regalos: Lluvia de Sobres
+        giftsTag: "Muestra de Cariño",
+        giftsTitle: "Lluvia de Sobres",
+        giftsSubtitle:
+          "Tu compañía en esta noche tan especial es nuestro mayor regalo.",
+        giftsEnvelopeTitle: "Regalo Monetario",
+        giftsEnvelopeDesc:
+          "Si deseas tener un detalle adicional con Guadalupe Esmeralda, agradecemos tu obsequio en efectivo mediante nuestra tradición de Lluvia de Sobres.",
+        giftsEnvelopeNote: "Buzón disponible en la recepción",
+
+        // Fase 4: Confirmación Directa por WhatsApp
+        rsvpTag: "Confirmación de Asistencia",
+        rsvpTitle: "Acompáñanos a Celebrar",
+        rsvpDesc:
+          "Será un honor contar con tu presencia en esta noche tan especial. Por favor, confírmanos tu asistencia directamente por WhatsApp para preparar tu lugar con todo el cariño.",
+        rsvpBtn: "Confirmar por WhatsApp",
+        rsvpSubnote: "Respuesta directa e inmediata",
+
+        // Pie de página interior
+        footerQuote: "Tu presencia será el mejor regalo en este día tan especial.",
+      },
+      en: {
+        topTag: "50th Anniversary",
+        celebrateLabel: "Join us to celebrate",
+        speciallyFor: "Specially for:",
+        openBtn: "Open Invitation",
+        musicPause: "Pause music",
+        musicPlay: "Play music",
+        backToCover: "Back to Cover",
+        scrollHint: "Scroll to discover",
+
+        // Interior Header
+        interiorWelcome: "50th Anniversary · With all our love",
+        interiorLead:
+          "Life's most beautiful moments become unforgettable when shared with the people we cherish most. We look forward to celebrating together.",
+
+        // Phase 2 - Section 1: Countdown
+        countdownTag: "The Countdown",
+        countdownTitle: "Almost Time",
+        dateDisplay: "Tuesday, December 29, 2026",
+        timeDisplay: "4:00 PM",
+        days: "Days",
+        hours: "Hours",
+        minutes: "Minutes",
+        seconds: "Seconds",
+        eventArrived: "The Big Day is Here!",
+        eventArrivedSub: "Thank you for joining us on this unforgettable evening.",
+
+        // Phase 2 - Section 2: Venue & Reception
+        locationTag: "Venue & Reception",
+        locationTitle: "Where We Celebrate",
+        receptionBadge: "Reception",
+        gpsBtn: "View Location / GPS",
+        calendarBtn: "Add to Calendar",
+        calendarToast: "Calendar file (.ics) downloaded successfully.",
+        gpsToast: "Opening your maps application...",
+
+        // Phase 2 - Section 3: Dress Code
+        dressTag: "Evening Attire",
+        dressTitle: "Dress Code",
+        dressSubtitle:
+          "Honoring the pride and elegance of our Oaxacan heritage.",
+        womenTitle: "Ladies",
+        womenAttire: "Gala Isthmus Traditional Attire",
+        womenDesc:
+          "Embroidered gala huipil and skirt, shining with the artistry and tradition of the Isthmus.",
+        menTitle: "Gentlemen",
+        menAttire: "Guayabera & Dress Trousers",
+        menDesc:
+          "Formal long-sleeve guayabera paired with dress trousers for a distinguished evening.",
+
+        // Social & Gifts: Lluvia de Sobres
+        giftsTag: "Token of Affection",
+        giftsTitle: "Lluvia de Sobres",
+        giftsSubtitle:
+          "Your presence on this unforgettable evening is the greatest gift of all.",
+        giftsEnvelopeTitle: "Monetary Gift",
+        giftsEnvelopeDesc:
+          "Should you wish to honor Guadalupe Esmeralda with an additional gift, a monetary contribution in an envelope will be warmly appreciated.",
+        giftsEnvelopeNote: "Gift box available at the reception",
+
+        // Phase 4: Direct WhatsApp RSVP
+        rsvpTag: "RSVP",
+        rsvpTitle: "Celebrate With Us",
+        rsvpDesc:
+          "It would be our greatest honor to celebrate this unforgettable evening with you. Please confirm your attendance directly via WhatsApp so we can warmly reserve your seat.",
+        rsvpBtn: "Confirm via WhatsApp",
+        rsvpSubnote: "Direct & instant confirmation",
+
+        // Footer
+        footerQuote: "Your presence is the greatest gift on this special day.",
+      },
+    };
+
+    /* ---------------------------------------------------------------------
+       PALETAS DE COLORES BORDADOS (AMARILLO, MORADO, ROSA, ROJO, AZUL)
+       Y GENERADOR ALEATORIO EQUILIBRADO
+    ---------------------------------------------------------------------- */
+    const FLORAL_COLOR_KEYS = ["yellow", "purple", "pink", "red", "blue"];
+
+    const FLORAL_PALETTES = {
+      pink: {
+        outer: "url(#istmo-pink-outer)",
+        inner: "url(#istmo-pink-inner)",
+        core: "#D90097",
+        stroke: "#240017",
+        highlight: "#FF8CEB",
+        center: "#FFD60A",
+        bud: "url(#istmo-pink-bud)",
+        budCross: "#FF33BB",
+      },
+      red: {
+        outer: "url(#istmo-red-outer)",
+        inner: "url(#istmo-red-inner)",
+        core: "#E62600",
+        stroke: "#240500",
+        highlight: "#FFD60A",
+        center: "#FFD60A",
+        bud: "url(#istmo-red-bud)",
+        budCross: "#FF4D00",
+      },
+      yellow: {
+        outer: "url(#istmo-yellow-outer)",
+        inner: "url(#istmo-yellow-inner)",
+        core: "#F59E0B",
+        stroke: "#361D00",
+        highlight: "#FEF08A",
+        center: "#D91E00",
+        bud: "url(#istmo-yellow-bud)",
+        budCross: "#FDE047",
+      },
+      purple: {
+        outer: "url(#istmo-purple-outer)",
+        inner: "url(#istmo-purple-inner)",
+        core: "#8B22D9",
+        stroke: "#1B042E",
+        highlight: "#E9D5FF",
+        center: "#FFD60A",
+        bud: "url(#istmo-purple-bud)",
+        budCross: "#C084FC",
+      },
+      blue: {
+        outer: "url(#istmo-blue-outer)",
+        inner: "url(#istmo-blue-inner)",
+        core: "#1D4ED8",
+        stroke: "#071436",
+        highlight: "#7DD3FC",
+        center: "#FFD60A",
+        bud: "url(#istmo-blue-bud)",
+        budCross: "#38BDF8",
+      },
+    };
+
+    /* Mezcla los 5 colores en bloques para garantizar variedad aleatoria sin repetir demasiado */
+    function generateRandomFloralColors(count) {
+      const result = [];
+      while (result.length < count) {
+        const pool = [...FLORAL_COLOR_KEYS];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        if (result.length > 0 && pool[0] === result[result.length - 1]) {
+          [pool[0], pool[pool.length - 1]] = [pool[pool.length - 1], pool[0]];
+        }
+        result.push(...pool);
+      }
+      return result.slice(0, count);
+    }
+
+    /* ---------------------------------------------------------------------
+       DEFINICIONES SVG COMPARTIDAS (BORDADO ISTMEÑO + HILO DE ORO)
+    ---------------------------------------------------------------------- */
+    function IstmoFloralDefs() {
+      return (
+        <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
+          <defs>
+            {/* HILO DE ORO PARA ILUSTRACIONES DE ETIQUETA Y SOBRE */}
+            <linearGradient id="goldSilkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FCF6BA" />
+              <stop offset="45%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#9F7A1C" />
+            </linearGradient>
+
+            {/* ROSA / MAGENTA */}
+            <radialGradient id="istmo-pink-outer" cx="45%" cy="40%" r="65%">
+              <stop offset="0%" stopColor="#FF8CEB" />
+              <stop offset="45%" stopColor="#E600A8" />
+              <stop offset="85%" stopColor="#B8007A" />
+              <stop offset="100%" stopColor="#7A004D" />
+            </radialGradient>
+            <radialGradient id="istmo-pink-inner" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#FFB3F0" />
+              <stop offset="55%" stopColor="#F014B6" />
+              <stop offset="100%" stopColor="#990066" />
+            </radialGradient>
+            <linearGradient id="istmo-pink-bud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FF7CE5" />
+              <stop offset="55%" stopColor="#E600A8" />
+              <stop offset="100%" stopColor="#8A005C" />
+            </linearGradient>
+
+            {/* ROJO FUEGO CON BORDES DORADOS */}
+            <radialGradient id="istmo-red-outer" cx="50%" cy="50%" r="54%">
+              <stop offset="0%" stopColor="#B81400" />
+              <stop offset="52%" stopColor="#E62600" />
+              <stop offset="78%" stopColor="#FF6A00" />
+              <stop offset="94%" stopColor="#FFD60A" />
+              <stop offset="100%" stopColor="#FFF066" />
+            </radialGradient>
+            <radialGradient id="istmo-red-inner" cx="45%" cy="45%" r="60%">
+              <stop offset="0%" stopColor="#A61000" />
+              <stop offset="60%" stopColor="#F23800" />
+              <stop offset="88%" stopColor="#FF8C00" />
+              <stop offset="100%" stopColor="#FFE14D" />
+            </radialGradient>
+            <linearGradient id="istmo-red-bud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FF6B1A" />
+              <stop offset="55%" stopColor="#E62600" />
+              <stop offset="100%" stopColor="#9E1400" />
+            </linearGradient>
+
+            {/* AMARILLO ORO / CEMPASÚCHIL */}
+            <radialGradient id="istmo-yellow-outer" cx="48%" cy="45%" r="60%">
+              <stop offset="0%" stopColor="#FFF9C4" />
+              <stop offset="45%" stopColor="#FACC15" />
+              <stop offset="82%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#B45309" />
+            </radialGradient>
+            <radialGradient id="istmo-yellow-inner" cx="50%" cy="40%" r="62%">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="58%" stopColor="#EAB308" />
+              <stop offset="100%" stopColor="#B45309" />
+            </radialGradient>
+            <linearGradient id="istmo-yellow-bud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="55%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#C26D00" />
+            </linearGradient>
+
+            {/* MORADO / VIOLETA ISTMEÑO */}
+            <radialGradient id="istmo-purple-outer" cx="45%" cy="40%" r="64%">
+              <stop offset="0%" stopColor="#E9D5FF" />
+              <stop offset="42%" stopColor="#A855F7" />
+              <stop offset="82%" stopColor="#7E22CE" />
+              <stop offset="100%" stopColor="#4C1D95" />
+            </radialGradient>
+            <radialGradient id="istmo-purple-inner" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#D8B4FE" />
+              <stop offset="55%" stopColor="#9333EA" />
+              <stop offset="100%" stopColor="#581C87" />
+            </radialGradient>
+            <linearGradient id="istmo-purple-bud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#D8B4FE" />
+              <stop offset="55%" stopColor="#9333EA" />
+              <stop offset="100%" stopColor="#581C87" />
+            </linearGradient>
+
+            {/* AZUL REY / TURQUESA */}
+            <radialGradient id="istmo-blue-outer" cx="45%" cy="42%" r="62%">
+              <stop offset="0%" stopColor="#7DD3FC" />
+              <stop offset="45%" stopColor="#2563EB" />
+              <stop offset="84%" stopColor="#1D4ED8" />
+              <stop offset="100%" stopColor="#1E3A8A" />
+            </radialGradient>
+            <radialGradient id="istmo-blue-inner" cx="50%" cy="38%" r="62%">
+              <stop offset="0%" stopColor="#93C5FD" />
+              <stop offset="55%" stopColor="#3B82F6" />
+              <stop offset="100%" stopColor="#1E40AF" />
+            </radialGradient>
+            <linearGradient id="istmo-blue-bud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7DD3FC" />
+              <stop offset="55%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#1E3A8A" />
+            </linearGradient>
+
+            {/* HOJAS VERDE ESMERALDA CON LUZ LIMA */}
+            <linearGradient id="istmoLeafGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#A3E635" />
+              <stop offset="45%" stopColor="#22C55E" />
+              <stop offset="100%" stopColor="#146C38" />
+            </linearGradient>
+          </defs>
+        </svg>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       MOTIVOS FLORALES INDIVIDUALES (ESTILO BORDADO MULTICOLOR)
+    ---------------------------------------------------------------------- */
+    function EmbroideredRoseA({ x = 0, y = 0, scale = 1, rotate = 0, color = "pink" }) {
+      const p = FLORAL_PALETTES[color] || FLORAL_PALETTES.pink;
+      return (
+        <g transform={`translate(${x}, ${y}) rotate(${rotate}) scale(${scale})`}>
+          <path d="M-24 -22 Q-38 -36 -18 -38 Q-10 -28 -24 -22Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+          <path d="M22 -24 Q38 -38 36 -16 Q26 -14 22 -24Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+          <path d="M26 20 Q42 32 22 36 Q16 26 26 20Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+          <path d="M-26 18 Q-40 32 -20 36 Q-14 26 -26 18Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+
+          <path
+            d="M0 -34 C12 -38 24 -30 22 -18 C34 -18 40 -4 30 6 C38 18 26 34 12 30 C4 40 -14 38 -18 26 C-32 30 -40 14 -30 4 C-38 -8 -28 -26 -14 -24 C-12 -34 -6 -34 0 -34Z"
+            fill={p.outer}
+            stroke={p.stroke}
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M-20 -10 C-18 -24 2 -28 14 -18 C26 -12 26 8 14 18 C2 28 -18 22 -22 8 C-24 2 -22 -4 -20 -10Z"
+            fill={p.inner}
+            stroke={p.stroke}
+            strokeWidth="1.6"
+          />
+          <path
+            d="M-14 -4 C-8 -16 8 -16 14 -4 C10 10 -6 14 -14 -4Z"
+            fill={p.core}
+            stroke={p.stroke}
+            strokeWidth="1.5"
+          />
+          <path
+            d="M2 -14 C10 -8 12 6 4 12"
+            stroke={p.stroke}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M-16 4 C-8 14 8 16 16 6"
+            stroke={p.highlight}
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            fill="none"
+            opacity="0.8"
+          />
+          <path
+            d="M-5 -2 C-2 -9 6 -7 5 1 C2 5 -4 4 -5 -2Z"
+            fill={p.center}
+            stroke="#3B1A00"
+            strokeWidth="1.2"
+          />
+        </g>
+      );
+    }
+
+    function EmbroideredRoseB({ x = 0, y = 0, scale = 1, rotate = 0, color = "red" }) {
+      const p = FLORAL_PALETTES[color] || FLORAL_PALETTES.red;
+      return (
+        <g transform={`translate(${x}, ${y}) rotate(${rotate}) scale(${scale})`}>
+          <path d="M18 18 Q38 22 40 34 Q22 32 18 18Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+          <path d="M10 24 Q20 42 8 44 Q2 32 10 24Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+          <path d="M-24 -22 Q-38 -32 -22 -38 Q-14 -28 -24 -22Z" fill="url(#istmoLeafGreen)" stroke="#071A0E" strokeWidth="1.2" />
+
+          <path
+            d="M-2 -34 C10 -40 22 -30 24 -18 C36 -14 38 4 28 14 C34 26 18 38 6 32 C-4 40 -22 34 -24 20 C-36 18 -38 0 -28 -10 C-34 -24 -18 -36 -2 -34Z"
+            fill={p.outer}
+            stroke={p.stroke}
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M-18 -14 C-6 -26 14 -22 20 -6 C24 10 10 24 -6 20 C-20 18 -26 0 -18 -14Z"
+            fill={p.inner}
+            stroke={p.stroke}
+            strokeWidth="1.6"
+          />
+          <path
+            d="M-12 -4 C-8 -16 8 -14 12 -2 C14 8 2 16 -8 10 C-14 6 -14 0 -12 -4Z"
+            fill={p.core}
+            stroke={p.highlight}
+            strokeWidth="1.5"
+          />
+          <circle cx="-1" cy="0" r="5" fill={p.center} stroke={p.stroke} strokeWidth="1" />
+          <circle cx="-2.5" cy="-1.5" r="1.1" fill="#1A0500" />
+          <circle cx="1.2" cy="-1" r="1.1" fill="#1A0500" />
+          <circle cx="-0.5" cy="2" r="1.1" fill="#1A0500" />
+        </g>
+      );
+    }
+
+    function FernSprig({ x = 0, y = 0, scale = 1, rotate = 0 }) {
+      return (
+        <g transform={`translate(${x}, ${y}) rotate(${rotate}) scale(${scale})`}>
+          <path
+            d="M0 32 Q-5 10 2 -28"
+            stroke="#A3E635"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path d="M-2 22 L-10 16 M-2 22 L7 17" stroke="#D9F99D" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M-3 14 L-12 7 M-3 14 L7 9" stroke="#BEF264" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M-3 6 L-12 -2 M-3 6 L8 0" stroke="#D9F99D" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M-2 -2 L-11 -10 M-2 -2 L8 -8" stroke="#BEF264" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M-1 -10 L-9 -18 M-1 -10 L8 -15" stroke="#D9F99D" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M0 -18 L-6 -24 M0 -18 L7 -22" stroke="#BEF264" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+      );
+    }
+
+    function EmbroideredBud({ x = 0, y = 0, scale = 1, rotate = 0, color = "red" }) {
+      const p = FLORAL_PALETTES[color] || FLORAL_PALETTES.red;
+      return (
+        <g transform={`translate(${x}, ${y}) rotate(${rotate}) scale(${scale})`}>
+          <path d="M0 24 Q2 12 0 4" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M0 16 Q-10 14 -12 8 Q-4 10 0 16Z" fill="url(#istmoLeafGreen)" />
+          <path d="M0 16 Q10 14 12 8 Q4 10 0 16Z" fill="url(#istmoLeafGreen)" />
+          <path
+            d="M-8 4 C-12 -6 -4 -18 0 -20 C4 -18 12 -6 8 4 C4 8 -4 8 -8 4Z"
+            fill={p.bud}
+            stroke={p.stroke}
+            strokeWidth="1.3"
+          />
+          <path
+            d="M-12 -2 C-4 -6 6 -4 12 0 C6 6 -6 4 -12 -2Z"
+            fill={p.budCross}
+            stroke={p.stroke}
+            strokeWidth="1.2"
+          />
+          <path d="M-2 -14 C0 -10 2 -10 2 -14" stroke={p.highlight} strokeWidth="1.4" strokeLinecap="round" fill="none" />
+        </g>
+      );
+    }
+
+    function SmallEmbroideredFlower({ x = 0, y = 0, scale = 1, rotate = 0, color = "blue" }) {
+      const p = FLORAL_PALETTES[color] || FLORAL_PALETTES.blue;
+      return (
+        <g transform={`translate(${x}, ${y}) rotate(${rotate}) scale(${scale})`}>
+          <path d="M0 18 L0 4" stroke="#22C55E" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M0 12 Q-9 10 -10 6 Q-4 8 0 12Z" fill="url(#istmoLeafGreen)" />
+          <path d="M0 12 Q9 10 10 6 Q4 8 0 12Z" fill="url(#istmoLeafGreen)" />
+          <circle cx="0" cy="-9" r="6.5" fill={p.outer} stroke={p.stroke} strokeWidth="1.1" />
+          <circle cx="8.5" cy="-3" r="6.5" fill={p.outer} stroke={p.stroke} strokeWidth="1.1" />
+          <circle cx="5.5" cy="7" r="6.5" fill={p.outer} stroke={p.stroke} strokeWidth="1.1" />
+          <circle cx="-5.5" cy="7" r="6.5" fill={p.outer} stroke={p.stroke} strokeWidth="1.1" />
+          <circle cx="-8.5" cy="-3" r="6.5" fill={p.outer} stroke={p.stroke} strokeWidth="1.1" />
+          <circle cx="0" cy="0" r="3.6" fill={p.center} stroke={p.stroke} strokeWidth="0.9" />
+        </g>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       COMPONENTE DECORATIVO: ESQUINA FLORAL BORDADA ESTILO ISTMEÑO (SVG)
+    ---------------------------------------------------------------------- */
+    function IstmoFloralCorner({ className = "" }) {
+      const colors = useMemo(() => generateRandomFloralColors(10), []);
+
+      return (
+        <svg
+          viewBox="0 0 260 260"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className={`pointer-events-none select-none ${className}`}
+          aria-hidden="true"
+        >
+          <FernSprig x={176} y={62} scale={0.95} rotate={68} />
+          <FernSprig x={62} y={176} scale={0.95} rotate={-22} />
+          <FernSprig x={228} y={24} scale={0.8} rotate={82} />
+          <FernSprig x={24} y={228} scale={0.8} rotate={-8} />
+          <FernSprig x={116} y={108} scale={0.78} rotate={42} />
+
+          <path
+            d="M14 236 Q14 14 236 14"
+            stroke="#D4AF37"
+            strokeWidth="0.9"
+            strokeDasharray="3 4"
+            opacity="0.45"
+          />
+
+          <EmbroideredRoseA x={58} y={58} scale={1.08} rotate={-12} color={colors[0]} />
+          <EmbroideredRoseB x={132} y={40} scale={0.88} rotate={18} color={colors[1]} />
+          <EmbroideredRoseB x={40} y={132} scale={0.88} rotate={-28} color={colors[2]} />
+          <EmbroideredRoseA x={196} y={32} scale={0.58} rotate={24} color={colors[3]} />
+          <EmbroideredRoseA x={32} y={196} scale={0.58} rotate={-40} color={colors[4]} />
+          <EmbroideredBud x={98} y={88} scale={0.85} rotate={40} color={colors[5]} />
+          <SmallEmbroideredFlower x={162} y={68} scale={0.85} rotate={15} color={colors[6]} />
+          <SmallEmbroideredFlower x={68} y={162} scale={0.85} rotate={-20} color={colors[7]} />
+          <EmbroideredBud x={232} y={42} scale={0.68} rotate={78} color={colors[8]} />
+          <EmbroideredBud x={42} y={232} scale={0.68} rotate={-12} color={colors[9]} />
+        </svg>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       COMPONENTE DECORATIVO: GUIRNALDA FLORAL CENTRAL
+    ---------------------------------------------------------------------- */
+    function IstmoFloralGarland({ className = "" }) {
+      const colors = useMemo(() => generateRandomFloralColors(5), []);
+
+      return (
+        <svg
+          viewBox="0 0 260 76"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className={`pointer-events-none select-none ${className}`}
+          aria-hidden="true"
+        >
+          <FernSprig x={34} y={26} scale={0.72} rotate={-75} />
+          <FernSprig x={226} y={26} scale={0.72} rotate={75} />
+          <EmbroideredRoseB x={80} y={28} scale={0.58} rotate={-14} color={colors[0]} />
+          <EmbroideredRoseB x={180} y={28} scale={0.58} rotate={14} color={colors[1]} />
+          <EmbroideredRoseA x={130} y={30} scale={0.68} rotate={0} color={colors[2]} />
+          <SmallEmbroideredFlower x={44} y={20} scale={0.68} rotate={-25} color={colors[3]} />
+          <SmallEmbroideredFlower x={216} y={20} scale={0.68} rotate={25} color={colors[4]} />
+        </svg>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       COMPONENTE DECORATIVO: DIVISOR DE FILIGRANA DORADA
+    ---------------------------------------------------------------------- */
+    function GoldFiligreeDivider({ className = "" }) {
+      return (
+        <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
+          <span className="h-[1px] w-14 sm:w-20 bg-gradient-to-r from-transparent via-gold/70 to-gold" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
+              fill="#D4AF37"
+              fillOpacity="0.9"
+            />
+            <circle cx="12" cy="12" r="2.2" fill="#060608" />
+          </svg>
+          <span className="h-[1px] w-14 sm:w-20 bg-gradient-to-l from-transparent via-gold/70 to-gold" />
+        </div>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       COMPONENTE DE ANIMACIÓN AL HACER SCROLL (IntersectionObserver)
+    ---------------------------------------------------------------------- */
+    function RevealOnScroll({ children, className = "", delayMs = 0 }) {
+      const ref = useRef(null);
+      const [isVisible, setIsVisible] = useState(false);
+
+      useEffect(() => {
+        const node = ref.current;
+        if (!node) return;
+
+        if (typeof IntersectionObserver === "undefined") {
+          setIsVisible(true);
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setIsVisible(true);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px",
+          }
+        );
+
+        observer.observe(node);
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div
+          ref={ref}
+          style={{ transitionDelay: `${delayMs}ms` }}
+          className={`reveal-section ${isVisible ? "is-visible" : ""} ${className}`}
+        >
+          {children}
+        </div>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       ILUSTRACIONES SVG DE ALTA COSTURA: CÓDIGO DE VESTIMENTA + SOBRE
+    ---------------------------------------------------------------------- */
+    function IstmoGalaAttireIcon() {
+      return (
+        <svg viewBox="0 0 120 132" className="w-24 h-28 sm:w-28 sm:h-32 mx-auto" fill="none" aria-hidden="true">
+          {/* Halo circular de filigrana */}
+          <circle cx="60" cy="66" r="52" stroke="#D4AF37" strokeWidth="0.6" strokeDasharray="2 4" opacity="0.38" />
+
+          {/* Escote cuadrado tradicional del Huipil */}
+          <path
+            d="M44 26 L44 35 Q60 39 76 35 L76 26"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Hombros y mangas cortas del Huipil */}
+          <path
+            d="M44 26 L30 33 L26 48 L38 50 L40 62 L80 62 L82 50 L94 48 L90 33 L76 26"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+            fill="rgba(212, 175, 55, 0.05)"
+          />
+          {/* Pequeñas flores bordadas en el pecho del huipil */}
+          <circle cx="60" cy="48" r="3.4" fill="#E600A8" opacity="0.9" />
+          <circle cx="60" cy="48" r="1.2" fill="#FFD60A" />
+          <circle cx="51" cy="52" r="2.5" fill="#FACC15" opacity="0.85" />
+          <circle cx="69" cy="52" r="2.5" fill="#A855F7" opacity="0.85" />
+
+          {/* Enagua amplia de gala */}
+          <path
+            d="M40 62 C33 78 24 96 20 112 Q60 120 100 112 C96 96 87 78 80 62"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+            fill="rgba(212, 175, 55, 0.04)"
+          />
+          {/* Banda bordada inferior de la enagua */}
+          <path
+            d="M27 96 Q60 103 93 96"
+            stroke="#D4AF37"
+            strokeWidth="0.9"
+            strokeDasharray="3 3"
+            opacity="0.7"
+          />
+          {/* Flores sutiles en la falda */}
+          <circle cx="44" cy="103" r="2.6" fill="#E62600" opacity="0.85" />
+          <circle cx="60" cy="105" r="3.1" fill="#E600A8" opacity="0.9" />
+          <circle cx="76" cy="103" r="2.6" fill="#2563EB" opacity="0.85" />
+
+          {/* Olán blanco / encaje inferior */}
+          <path
+            d="M20 112 Q30 119 40 115 Q50 121 60 117 Q70 121 80 115 Q90 119 100 112"
+            stroke="#FCF6BA"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            opacity="0.75"
+          />
+        </svg>
+      );
+    }
+
+    function GuayaberaAttireIcon() {
+      return (
+        <svg viewBox="0 0 120 132" className="w-24 h-28 sm:w-28 sm:h-32 mx-auto" fill="none" aria-hidden="true">
+          {/* Halo circular de filigrana */}
+          <circle cx="60" cy="66" r="52" stroke="#D4AF37" strokeWidth="0.6" strokeDasharray="2 4" opacity="0.38" />
+
+          {/* Cuello formal de guayabera */}
+          <path
+            d="M49 23 L60 33 L71 23"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M49 23 L45 28 L55 36 L60 33 L65 36 L75 28 L71 23"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+
+          {/* Silueta de guayabera manga larga */}
+          <path
+            d="M45 28 L28 35 L20 74 L30 76 L37 48 L37 78 L83 78 L83 48 L90 76 L100 74 L92 35 L75 28"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+            fill="rgba(212, 175, 55, 0.05)"
+          />
+
+          {/* Botonadura central */}
+          <line x1="60" y1="33" x2="60" y2="78" stroke="#D4AF37" strokeWidth="1" opacity="0.75" />
+          <circle cx="60" cy="43" r="1.2" fill="#FCF6BA" />
+          <circle cx="60" cy="53" r="1.2" fill="#FCF6BA" />
+          <circle cx="60" cy="63" r="1.2" fill="#FCF6BA" />
+          <circle cx="60" cy="72" r="1.2" fill="#FCF6BA" />
+
+          {/* Alforzas verticales características de la guayabera */}
+          <line x1="46" y1="35" x2="46" y2="75" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.7" />
+          <line x1="50" y1="35" x2="50" y2="75" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.7" />
+          <line x1="70" y1="35" x2="70" y2="75" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.7" />
+          <line x1="74" y1="35" x2="74" y2="75" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.7" />
+
+          {/* Cuatro bolsillos tradicionales */}
+          <rect x="42" y="44" width="11" height="9" rx="1.5" stroke="#FCF6BA" strokeWidth="0.9" opacity="0.7" />
+          <rect x="67" y="44" width="11" height="9" rx="1.5" stroke="#FCF6BA" strokeWidth="0.9" opacity="0.7" />
+          <rect x="42" y="61" width="11" height="10" rx="1.5" stroke="#FCF6BA" strokeWidth="0.9" opacity="0.7" />
+          <rect x="67" y="61" width="11" height="10" rx="1.5" stroke="#FCF6BA" strokeWidth="0.9" opacity="0.7" />
+
+          {/* Pantalón de vestir */}
+          <path
+            d="M41 78 L41 122 L56 122 L60 92 L64 122 L79 122 L79 78"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+            fill="rgba(212, 175, 55, 0.03)"
+          />
+          {/* Pliegue central de planchado en el pantalón */}
+          <line x1="49.5" y1="84" x2="49.5" y2="120" stroke="#D4AF37" strokeWidth="0.7" opacity="0.4" />
+          <line x1="70.5" y1="84" x2="70.5" y2="120" stroke="#D4AF37" strokeWidth="0.7" opacity="0.4" />
+        </svg>
+      );
+    }
+
+    function LuxuryEnvelopeIcon() {
+      return (
+        <svg viewBox="0 0 140 120" className="w-28 h-24 sm:w-32 sm:h-28 mx-auto" fill="none" aria-hidden="true">
+          {/* Halo sutil de filigrana */}
+          <circle cx="70" cy="60" r="50" stroke="#D4AF37" strokeWidth="0.6" strokeDasharray="2 4" opacity="0.35" />
+
+          {/* Destellos dorados cayendo suavemente sobre el sobre */}
+          <path d="M46 18 L47.5 22 L51.5 23.5 L47.5 25 L46 29 L44.5 25 L40.5 23.5 L44.5 22 Z" fill="#FCF6BA" opacity="0.85" />
+          <path d="M96 15 L97 18 L100 19 L97 20 L96 23 L95 20 L92 19 L95 18 Z" fill="#D4AF37" opacity="0.85" />
+          <circle cx="70" cy="14" r="1.6" fill="#FCF6BA" opacity="0.8" />
+          <circle cx="32" cy="34" r="1.4" fill="#E600A8" opacity="0.75" />
+          <circle cx="108" cy="34" r="1.4" fill="#FACC15" opacity="0.8" />
+
+          {/* Cuerpo principal del sobre */}
+          <rect
+            x="24"
+            y="38"
+            width="92"
+            height="58"
+            rx="6"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.7"
+            fill="rgba(212, 175, 55, 0.05)"
+          />
+          {/* Marco interior fino del sobre */}
+          <rect
+            x="29"
+            y="43"
+            width="82"
+            height="48"
+            rx="3.5"
+            stroke="#D4AF37"
+            strokeWidth="0.7"
+            strokeDasharray="2 3"
+            opacity="0.45"
+          />
+
+          {/* Pliegues inferiores */}
+          <path
+            d="M26 94 L58 67 M114 94 L82 67"
+            stroke="#D4AF37"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            opacity="0.55"
+          />
+
+          {/* Solapa triangular superior */}
+          <path
+            d="M25 40 L70 72 L115 40"
+            stroke="url(#goldSilkGrad)"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="rgba(212, 175, 55, 0.07)"
+          />
+
+          {/* Sello de lacre dorado con flor central */}
+          <circle cx="70" cy="69" r="11.5" fill="url(#goldSilkGrad)" stroke="#422905" strokeWidth="1" />
+          <circle cx="70" cy="69" r="8.2" stroke="#422905" strokeWidth="0.7" strokeDasharray="1.8 1.8" opacity="0.75" />
+          <path
+            d="M70 63.5 L71.6 67.4 L75.5 69 L71.6 70.6 L70 74.5 L68.4 70.6 L64.5 69 L68.4 67.4 Z"
+            fill="#422905"
+            opacity="0.85"
+          />
+        </svg>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       FASE 2 — SECCIÓN 1: CUENTA REGRESIVA FUNCIONAL
+    ---------------------------------------------------------------------- */
+    function CountdownSection({ targetISO, t }) {
+      const computeRemaining = useCallback(() => {
+        const targetTime = new Date(targetISO).getTime();
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (Number.isNaN(targetTime) || diff <= 0) {
+          return { days: 0, hours: 0, minutes: 0, seconds: 0, isFinished: true };
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        return { days, hours, minutes, seconds, isFinished: false };
+      }, [targetISO]);
+
+      const [timeLeft, setTimeLeft] = useState(computeRemaining);
+
+      useEffect(() => {
+        const intervalId = setInterval(() => {
+          setTimeLeft(computeRemaining());
+        }, 1000);
+        return () => clearInterval(intervalId);
+      }, [computeRemaining]);
+
+      const pad = (n) => String(n).padStart(2, "0");
+
+      const units = [
+        { value: String(timeLeft.days), label: t.days },
+        { value: pad(timeLeft.hours), label: t.hours },
+        { value: pad(timeLeft.minutes), label: t.minutes },
+        { value: pad(timeLeft.seconds), label: t.seconds },
+      ];
+
+      return (
+        <RevealOnScroll className="w-full max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase text-gold/85 mb-2">
+              {t.countdownTag}
+            </p>
+            <h2 className="font-script text-gold-foil text-4xl sm:text-6xl leading-[1.6] pt-4 pb-3 px-4 -my-2">
+              {t.countdownTitle}
+            </h2>
+            <p className="mt-2 font-display text-xs sm:text-sm tracking-[0.22em] uppercase text-gold-light/90">
+              {t.dateDisplay}
+            </p>
+            <p className="mt-1 font-serif italic text-lg sm:text-xl text-gold/90">
+              {t.timeDisplay}
+            </p>
+          </div>
+
+          {timeLeft.isFinished ? (
+            <div className="luxury-card rounded-3xl border border-gold/35 p-8 sm:p-12 text-center">
+              <p className="font-script text-gold-foil text-4xl sm:text-5xl leading-[1.6] pt-4 pb-3 px-4 -my-2 mb-2">
+                {t.eventArrived}
+              </p>
+              <p className="font-serif italic text-lg sm:text-xl text-gold-light/85">
+                {t.eventArrivedSub}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+              {units.map((item) => (
+                <div
+                  key={item.label}
+                  className="luxury-card relative rounded-2xl border border-gold/25 hover:border-gold/55 transition-colors duration-500 px-4 py-6 sm:py-8 flex flex-col items-center justify-center overflow-hidden"
+                >
+                  <span className="pointer-events-none absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-gold/45 rounded-tl-sm" />
+                  <span className="pointer-events-none absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-gold/45 rounded-tr-sm" />
+                  <span className="pointer-events-none absolute bottom-2 left-2 w-2.5 h-2.5 border-b border-l border-gold/45 rounded-bl-sm" />
+                  <span className="pointer-events-none absolute bottom-2 right-2 w-2.5 h-2.5 border-b border-r border-gold/45 rounded-br-sm" />
+
+                  <span
+                    className="font-display text-3xl sm:text-5xl font-medium text-gold-foil tracking-wider"
+                    style={{ fontVariantNumeric: "tabular-nums" }}
+                  >
+                    {item.value}
+                  </span>
+                  <span className="mt-2 font-display text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-gold-light/70">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </RevealOnScroll>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       FASE 2 — SECCIÓN 2: UBICACIONES Y RECEPCIÓN (GPS NATIVO + .ICS)
+    ---------------------------------------------------------------------- */
+    function LocationSection({ venue, lang, t, onNotify }) {
+      /* Detección estricta de dispositivo para navegación GPS nativa */
+      const handleOpenNativeGPS = () => {
+        try {
+          const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+          const isIOS =
+            /iPad|iPhone|iPod/.test(ua) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+          const isAndroid = /android/i.test(ua);
+          const encodedAddress = encodeURIComponent(venue.fullAddressQuery);
+
+          if (isIOS) {
+            onNotify(t.gpsToast);
+            window.location.href = `maps://?q=${encodedAddress}`;
+            return;
+          }
+
+          if (isAndroid) {
+            onNotify(t.gpsToast);
+            window.location.href = `geo:0,0?q=${encodedAddress}`;
+            return;
+          }
+
+          onNotify(t.gpsToast);
+          window.open(venue.desktopMapsFallback, "_blank", "noopener,noreferrer");
+        } catch (err) {
+          console.error("Error al abrir navegación GPS:", err);
+          window.open(venue.desktopMapsFallback, "_blank", "noopener,noreferrer");
+        }
+      };
+
+      /* Generación y descarga universal de archivo iCalendar (.ics) */
+      const handleAddToCalendar = () => {
+        try {
+          // 29 de diciembre de 2026, 16:00 hrs CST (UTC-6) = 20261229T220000Z
+          // Duración estimada: 6 horas -> fin 30 de diciembre 2026 04:00:00Z
+          const dtStartUTC = "20261229T220000Z";
+          const dtEndUTC = "20261230T040000Z";
+          const nowUTC = new Date()
+            .toISOString()
+            .replace(/[-:]/g, "")
+            .replace(/\.\d{3}Z$/, "Z");
+
+          const summary =
+            lang === "es"
+              ? `Celebración — ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName}`
+              : `Celebration — ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName}`;
+
+          const description =
+            lang === "es"
+              ? `Acompáñanos a celebrar a ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName} en ${venue.name}. Código de vestimenta: Damas Traje Típico Istmeño de Gala, Caballeros Guayabera y Pantalón de Vestir.`
+              : `Join us to celebrate ${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName} at ${venue.name}. Dress code: Ladies Gala Isthmus Traditional Attire, Gentlemen Guayabera & Dress Trousers.`;
+
+          const icsContent = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Invitacion Alta Costura//Guadalupe Esmeralda//ES",
+            "CALSCALE:GREGORIAN",
+            "METHOD:PUBLISH",
+            "BEGIN:VEVENT",
+            `UID:guadalupe-esmeralda-20261229@invitacion.local`,
+            `DTSTAMP:${nowUTC}`,
+            `DTSTART:${dtStartUTC}`,
+            `DTEND:${dtEndUTC}`,
+            `SUMMARY:${summary}`,
+            `DESCRIPTION:${description}`,
+            `LOCATION:${venue.fullAddressQuery}`,
+            "STATUS:CONFIRMED",
+            "END:VEVENT",
+            "END:VCALENDAR",
+          ].join("\r\n");
+
+          const blob = new Blob([icsContent], {
+            type: "text/calendar;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement("a");
+          link.href = url;
+          link.setAttribute("download", "Celebracion-Guadalupe-Esmeralda-2026.ics");
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          onNotify(t.calendarToast);
+        } catch (err) {
+          console.error("Error al generar el archivo .ics:", err);
+        }
+      };
+
+      return (
+        <RevealOnScroll className="w-full max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase text-gold/85 mb-2">
+              {t.locationTag}
+            </p>
+            <h2 className="font-script text-gold-foil text-4xl sm:text-6xl leading-[1.6] pt-4 pb-3 px-4 -my-2">
+              {t.locationTitle}
+            </h2>
+          </div>
+
+          <div className="luxury-card relative max-w-2xl mx-auto rounded-3xl border border-gold/30 p-7 sm:p-12 text-center overflow-hidden">
+            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/15" />
+
+            <div className="relative z-10 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full border border-gold/45 bg-gold/10 flex items-center justify-center mb-5 shadow-[0_0_24px_rgba(212,175,55,0.18)]">
+                <svg
+                  className="w-6 h-6 text-gold"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+
+              <span className="inline-block px-4 py-1 rounded-full border border-gold/30 bg-gold/5 font-display text-[10px] tracking-[0.28em] uppercase text-gold mb-4">
+                {t.receptionBadge}
+              </span>
+
+              <h3 className="font-display text-xl sm:text-2xl tracking-[0.16em] uppercase text-gold-light mb-2">
+                {venue.name}
+              </h3>
+
+              <p className="font-serif italic text-lg sm:text-xl text-gold/95 mb-4">
+                {t.dateDisplay} · {lang === "es" ? venue.timeLabelEs : venue.timeLabelEn}
+              </p>
+
+              <p className="font-sans text-xs sm:text-sm text-gold-light/75 leading-relaxed max-w-md">
+                {venue.shortAddress}
+                <br />
+                {venue.cityState}
+              </p>
+
+              <GoldFiligreeDivider className="my-7" />
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full">
+                <button
+                  type="button"
+                  onClick={handleOpenNativeGPS}
+                  className="btn-shimmer relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-velvet font-display font-semibold text-[11px] sm:text-xs tracking-[0.2em] uppercase shadow-[0_10px_28px_rgba(212,175,55,0.28)] hover:shadow-[0_12px_36px_rgba(212,175,55,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                >
+                  <svg
+                    className="w-4 h-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                  </svg>
+                  <span>{t.gpsBtn}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleAddToCalendar}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full border border-gold/50 bg-velvet/70 hover:bg-gold/10 hover:border-gold text-gold-light font-display text-[11px] sm:text-xs tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer active:scale-[0.98]"
+                >
+                  <svg
+                    className="w-4 h-4 text-gold shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                    <line x1="16" x2="16" y1="2" y2="6" />
+                    <line x1="8" x2="8" y1="2" y2="6" />
+                    <line x1="3" x2="21" y1="10" y2="10" />
+                  </svg>
+                  <span>{t.calendarBtn}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       FASE 2 — SECCIÓN 3: CÓDIGO DE VESTIMENTA (DRESS CODE)
+    ---------------------------------------------------------------------- */
+    function DressCodeSection({ t }) {
+      return (
+        <RevealOnScroll className="w-full max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase text-gold/85 mb-2">
+              {t.dressTag}
+            </p>
+            <h2 className="font-script text-gold-foil text-4xl sm:text-6xl leading-[1.6] pt-4 pb-3 px-4 -my-2">
+              {t.dressTitle}
+            </h2>
+            <p className="mt-2 font-serif italic text-lg sm:text-xl text-gold-light/80 max-w-xl mx-auto">
+              {t.dressSubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {/* Tarjeta Damas: Traje Típico Istmeño de Gala */}
+            <RevealOnScroll delayMs={100}>
+              <div className="luxury-card relative h-full rounded-3xl border border-gold/25 hover:border-gold/55 transition-colors duration-500 p-8 sm:p-10 text-center flex flex-col items-center">
+                <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/10" />
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="mb-5">
+                    <IstmoGalaAttireIcon />
+                  </div>
+                  <p className="font-display text-[10px] tracking-[0.3em] uppercase text-gold/85 mb-2">
+                    {t.womenTitle}
+                  </p>
+                  <h3 className="font-display text-base sm:text-lg tracking-[0.14em] uppercase text-gold-light mb-3">
+                    {t.womenAttire}
+                  </h3>
+                  <p className="font-serif italic text-base sm:text-lg text-gold-light/75 leading-relaxed max-w-xs">
+                    {t.womenDesc}
+                  </p>
+                </div>
+              </div>
+            </RevealOnScroll>
+
+            {/* Tarjeta Caballeros: Guayabera y Pantalón de Vestir */}
+            <RevealOnScroll delayMs={220}>
+              <div className="luxury-card relative h-full rounded-3xl border border-gold/25 hover:border-gold/55 transition-colors duration-500 p-8 sm:p-10 text-center flex flex-col items-center">
+                <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/10" />
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="mb-5">
+                    <GuayaberaAttireIcon />
+                  </div>
+                  <p className="font-display text-[10px] tracking-[0.3em] uppercase text-gold/85 mb-2">
+                    {t.menTitle}
+                  </p>
+                  <h3 className="font-display text-base sm:text-lg tracking-[0.14em] uppercase text-gold-light mb-3">
+                    {t.menAttire}
+                  </h3>
+                  <p className="font-serif italic text-base sm:text-lg text-gold-light/75 leading-relaxed max-w-xs">
+                    {t.menDesc}
+                  </p>
+                </div>
+              </div>
+            </RevealOnScroll>
+          </div>
+        </RevealOnScroll>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       SOCIAL Y REGALOS — LLUVIA DE SOBRES
+    ---------------------------------------------------------------------- */
+    function GiftRegistrySection({ t }) {
+      return (
+        <RevealOnScroll className="w-full max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase text-gold/85 mb-2">
+              {t.giftsTag}
+            </p>
+            <h2 className="font-script text-gold-foil text-4xl sm:text-6xl leading-[1.6] pt-4 pb-3 px-4 -my-2">
+              {t.giftsTitle}
+            </h2>
+            <p className="mt-2 font-serif italic text-lg sm:text-xl text-gold-light/80 max-w-xl mx-auto">
+              {t.giftsSubtitle}
+            </p>
+          </div>
+
+          <div className="luxury-card relative max-w-2xl mx-auto rounded-3xl border border-gold/30 hover:border-gold/55 transition-colors duration-500 p-8 sm:p-12 text-center overflow-hidden">
+            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/15" />
+
+            <div className="relative z-10 flex flex-col items-center">
+              <div className="mb-5">
+                <LuxuryEnvelopeIcon />
+              </div>
+
+              <span className="inline-block px-4 py-1 rounded-full border border-gold/30 bg-gold/5 font-display text-[10px] tracking-[0.28em] uppercase text-gold mb-4">
+                {t.giftsEnvelopeTitle}
+              </span>
+
+              <p className="font-serif italic text-lg sm:text-xl text-gold-light/85 leading-relaxed max-w-lg mx-auto">
+                {t.giftsEnvelopeDesc}
+              </p>
+
+              <GoldFiligreeDivider className="my-6" />
+
+              <p className="font-display text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-gold/85">
+                {t.giftsEnvelopeNote}
+              </p>
+            </div>
+          </div>
+        </RevealOnScroll>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       FASE 4 — SECCIÓN DE CIERRE: CONFIRMACIÓN DIRECTA POR WHATSAPP
+    ---------------------------------------------------------------------- */
+    function RsvpWhatsAppSection({ whatsappUrl, t }) {
+      return (
+        <RevealOnScroll className="w-full max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="luxury-card relative max-w-2xl mx-auto rounded-3xl border border-gold/35 hover:border-gold/60 transition-colors duration-500 p-8 sm:p-12 text-center overflow-hidden">
+            {/* Marco interior de alta costura */}
+            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/15" />
+
+            {/* Halo cálido detrás del contenido */}
+            <div
+              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full opacity-20 blur-3xl"
+              style={{
+                background: "radial-gradient(circle, #D4AF37 0%, transparent 70%)",
+              }}
+            />
+
+            <div className="relative z-10 flex flex-col items-center">
+              <p className="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase text-gold/90 mb-2">
+                {t.rsvpTag}
+              </p>
+
+              <h2 className="font-script text-gold-foil text-4xl sm:text-6xl leading-[1.6] pt-4 pb-3 px-4 -my-2">
+                {t.rsvpTitle}
+              </h2>
+
+              <GoldFiligreeDivider className="my-5" />
+
+              <p className="font-serif italic text-lg sm:text-xl text-gold-light/85 leading-relaxed max-w-lg mx-auto mb-9">
+                {t.rsvpDesc}
+              </p>
+
+              {/* Botón de WhatsApp estilo Alta Costura (Glassmorphism + brillo dorado) */}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-shimmer group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 sm:px-11 py-4 rounded-full bg-gradient-to-r from-gold-deep/90 via-gold/95 to-gold-deep/90 backdrop-blur-md border border-gold-light/60 text-velvet font-display font-semibold text-[11px] sm:text-xs tracking-[0.22em] uppercase shadow-[0_0_28px_rgba(212,175,55,0.35),0_14px_34px_rgba(0,0,0,0.6)] hover:shadow-[0_0_42px_rgba(212,175,55,0.6),0_18px_40px_rgba(0,0,0,0.75)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+              >
+                <svg
+                  className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-300 group-hover:scale-110"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.012L2 22l5.107-1.339a9.963 9.963 0 0 0 4.924 1.298h.004c5.522 0 10.015-4.492 10.015-10.015C22.05 6.492 17.554 2 12.031 2Zm5.828 14.23c-.246.692-1.431 1.324-1.99 1.404-.508.075-1.153.106-1.862-.12-.43-.137-.983-.32-1.693-.627-2.98-1.287-4.926-4.293-5.075-4.492-.149-.199-1.21-1.61-1.21-3.071 0-1.461.765-2.18 1.037-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.01.183.009.428-.07.67.512.248.595.842 2.056.916 2.205.075.149.124.323.025.521-.099.199-.149.323-.297.497-.149.174-.313.388-.446.521-.149.149-.304.31-.131.608.174.298.772 1.273 1.658 2.063 1.139 1.015 2.099 1.33 2.397 1.479.298.149.471.124.645-.075.174-.199.744-.868.942-1.166.198-.298.396-.248.669-.149.272.099 1.734.818 2.032.967.298.149.496.223.57.348.074.124.074.719-.172 1.411Z" />
+                </svg>
+                <span>{t.rsvpBtn}</span>
+              </a>
+
+              <p className="mt-4 font-display text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-gold-light/50">
+                {t.rsvpSubnote}
+              </p>
+            </div>
+          </div>
+        </RevealOnScroll>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       LOGOTIPO OFICIAL DE BAULIA (LIBRE Y TRANSPARENTE SOBRE EL FONDO)
+    ---------------------------------------------------------------------- */
+    function BauliaOfficialLogo() {
+      return (
+        <svg
+          viewBox="0 0 915 201"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-10 w-auto mx-auto overflow-visible inline-block"
+          style={{ height: "40px", width: "auto", overflow: "visible", display: "inline-block" }}
+          aria-label="Baulia"
+        >
+          <style>{`.baulia-text { fill: #ffffff; transition: fill 0.5s ease; } .baulia-diamond-animator { transform-origin: 100px 100px; transform: rotate(45deg) scale(0.8); transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); } .baulia-diamond-shape { fill: transparent; stroke: #D4AF37; stroke-width: 1.72px; transition: fill 0.5s ease, stroke-width 0.3s ease; } .baulia-b { fill: #D4AF37; transition: all 0.6s ease; transform-origin: 100px 100px; } svg:hover .baulia-diamond-animator { transform: rotate(135deg) scale(0.85); } svg:hover .baulia-diamond-shape { stroke-width: 3px; } svg:hover .baulia-b { transform: scale(1.05); fill: #FDF1A9; }`}</style>
+          <g className="baulia-text">
+            <path d="M265.12,78.58h-.35c0-2.04-.75-3.8-2.24-5.25-1.5-1.46-3.27-2.18-5.31-2.18h-1.42l-.12-1.18h9.44v8.62ZM265.12,143.97v8.62h-9.44l.12-1.18h1.42c2.05,0,3.82-.73,5.31-2.18,1.49-1.46,2.24-3.21,2.24-5.25h.35ZM272.44,69.96v82.62h-7.67v-82.62h7.67ZM279.17,69.96c5.51,0,10.17.83,13.99,2.48,3.82,1.65,6.71,3.95,8.68,6.91,1.97,2.95,2.95,6.39,2.95,10.33,0,3.3-.63,6.2-1.89,8.68-1.26,2.48-2.87,4.49-4.84,6.02-1.97,1.53-4.05,2.62-6.26,3.25,4.17.63,7.77,2.01,10.8,4.13,3.03,2.12,5.35,4.78,6.96,7.97,1.61,3.19,2.42,6.75,2.42,10.68,0,4.41-1.06,8.28-3.19,11.63-2.12,3.35-5.25,5.94-9.38,7.79-4.13,1.85-9.11,2.77-14.93,2.77h-13.1c.08-1.42.12-2.83.12-4.25h12.51c4.09,0,7.55-.73,10.39-2.18,2.83-1.46,5-3.6,6.49-6.43,1.49-2.83,2.24-6.22,2.24-10.15,0-4.41-.85-7.99-2.54-10.74-1.69-2.75-3.88-4.84-6.55-6.26-2.68-1.42-5.57-2.38-8.68-2.89-3.11-.51-6.08-.77-8.91-.77v-1.06c1.81,0,3.82-.2,6.02-.59,2.2-.39,4.33-1.18,6.37-2.36,2.04-1.18,3.74-2.93,5.08-5.25,1.34-2.32,2.01-5.37,2.01-9.15,0-3.54-.65-6.57-1.95-9.09-1.3-2.52-3.23-4.43-5.78-5.72-2.56-1.3-5.72-1.95-9.5-1.95h-10.86c0-.08-.1-.41-.29-1-.2-.59-.49-1.51-.89-2.77h12.51Z" />
+            <path d="M381.98,143.97c-.55,1.58-.63,2.91-.24,4.01.39,1.1,1.04,1.95,1.95,2.54.9.59,1.83.89,2.77.89h1.06v1.18h-23.73v-1.18h1.06c1.81,0,3.68-.57,5.61-1.71,1.93-1.14,3.52-3.05,4.78-5.72h6.73ZM407.36,68.31l1.06,8.26-29.63,75.66h-7.08l30.22-71.77c.86-1.97,1.59-3.66,2.18-5.08.59-1.42,1.1-2.79,1.53-4.13.43-1.34.65-2.32.65-2.95h1.06ZM424,120.36v3.54h-36.95v-3.54h36.95ZM407.36,68.31l34.94,83.57h-10.03l-27.27-72.36,2.36-11.21ZM429.31,143.97h9.68c1.18,2.68,2.75,4.58,4.72,5.72,1.97,1.14,3.85,1.71,5.67,1.71h.94v1.18h-26.56v-1.18h1.06c1.49,0,2.83-.65,4.01-1.95,1.18-1.3,1.34-3.13.47-5.49Z" />
+            <path d="M506.51,69.96v7.08h-.35c0-1.73-.61-3.15-1.83-4.25-1.22-1.1-2.7-1.65-4.43-1.65h-1.89v-1.18h8.5ZM513.83,69.96v51.94c0,5.67,1.04,10.66,3.13,14.99,2.08,4.33,5.02,7.69,8.79,10.09,3.78,2.4,8.14,3.6,13.1,3.6,5.27,0,9.87-1.14,13.81-3.42,3.93-2.28,7-5.45,9.21-9.5,2.2-4.05,3.31-8.79,3.31-14.22v-53.47h5.55v53.47c0,6.14-1.32,11.51-3.95,16.11-2.64,4.6-6.36,8.2-11.15,10.8-4.8,2.6-10.39,3.9-16.76,3.9s-12.26-1.28-17.17-3.84c-4.92-2.56-8.73-6.14-11.45-10.74-2.71-4.6-4.07-9.97-4.07-16.11v-53.59h7.67ZM521.97,69.96v1.18h-1.89c-1.73,0-3.21.55-4.43,1.65-1.22,1.1-1.83,2.52-1.83,4.25h-.24v-7.08h8.38ZM538.73,61.58c1.65-1.81,3.31-3.6,4.96-5.37,1.65-1.77,3.32-3.5,5.02-5.19s3.36-3.32,5.02-4.9c.87.94,1.73,1.93,2.6,2.95.87,1.02,1.61,2.12,2.24,3.31-2.12,1.18-4.25,2.36-6.37,3.54-2.12,1.18-4.23,2.3-6.31,3.36-2.09,1.06-4.19,2.11-6.31,3.13l-.83-.83ZM565.53,69.96v7.08h-.35c0-1.73-.61-3.15-1.83-4.25-1.22-1.1-2.7-1.65-4.43-1.65h-1.89v-1.18h8.5ZM578.86,69.96v1.18h-1.89c-1.73,0-3.21.55-4.43,1.65-1.22,1.1-1.83,2.52-1.83,4.25h-.24v-7.08h8.38Z" />
+            <path d="M646.97,78.58h-.35c-.08-2.04-.85-3.8-2.3-5.25-1.46-1.46-3.21-2.18-5.25-2.18h-1.53v-1.18h9.44v8.62ZM646.97,143.97v8.62h-9.44v-1.18h1.53c2.05,0,3.8-.73,5.25-2.18s2.22-3.21,2.3-5.25h.35ZM654.29,69.96v82.62h-7.67v-82.62h7.67ZM653.94,78.58v-8.62h9.44v1.18h-1.53c-2.05,0-3.8.73-5.25,2.18s-2.22,3.21-2.3,5.25h-.35ZM686.16,148.93v3.66h-32.22v-3.66h32.22ZM693.36,133.46l-6.85,19.12h-19.59l4.25-3.66c4.17,0,7.57-.65,10.21-1.95,2.64-1.3,4.78-3.13,6.43-5.49,1.65-2.36,3.11-5.04,4.37-8.03h1.18Z" />
+            <path d="M758.75,78.58h-.35c-.08-2.04-.85-3.8-2.3-5.25-1.46-1.46-3.21-2.18-5.25-2.18h-1.53v-1.18h9.44v8.62ZM758.75,143.97v8.62h-9.44v-1.18h1.53c2.05,0,3.8-.73,5.25-2.18s2.22-3.21,2.3-5.25h.35ZM766.07,69.96v82.62h-7.67v-82.62h7.67ZM765.72,78.58v-8.62h9.44v1.18h-1.53c-2.05,0-3.8.73-5.25,2.18-1.46,1.46-2.22,3.21-2.3,5.25h-.35ZM765.72,143.97h.35c.08,2.05.84,3.8,2.3,5.25,1.46,1.46,3.21,2.18,5.25,2.18h1.53v1.18h-9.44v-8.62Z" />
+            <path d="M846.33,143.97c-.55,1.58-.63,2.91-.24,4.01.39,1.1,1.04,1.95,1.95,2.54.9.59,1.83.89,2.77.89h1.06v1.18h-23.73v-1.18h1.06c1.81,0,3.68-.57,5.61-1.71,1.93-1.14,3.52-3.05,4.78-5.72h6.73ZM871.71,68.31l1.06,8.26-29.63,75.66h-7.08l30.22-71.77c.87-1.97,1.59-3.66,2.18-5.08.59-1.42,1.1-2.79,1.53-4.13.43-1.34.65-2.32.65-2.95h1.06ZM888.35,120.36v3.54h-36.95v-3.54h36.95ZM871.71,68.31l34.94,83.57h-10.03l-27.27-72.36,2.36-11.21ZM893.67,143.97h9.68c1.18,2.68,2.75,4.58,4.72,5.72,1.97,1.14,3.85,1.71,5.67,1.71h.94v1.18h-26.56v-1.18h1.06c1.49,0,2.83-.65,4.01-1.95s1.34-3.13.47-5.49Z" />
+          </g>
+          <g className="baulia-diamond-animator">
+            <rect
+              className="baulia-diamond-shape"
+              x=".86"
+              y=".86"
+              width="198.64"
+              height="198.64"
+              transform="translate(0 200.36) rotate(-90)"
+              strokeMiterlimit="10"
+            />
+          </g>
+          <path
+            className="baulia-b"
+            d="M116.87,94.54l6.01-.41c6.47,0,11.27,1.21,14.42,3.62,3.14,2.42,4.72,5.83,4.72,10.25s-2.01,9.59-6.01,15.51c-4.01,5.92-9.2,11.3-15.58,16.13h7.79c3.19,0,5.42-.14,6.7-.41,1.27-.27,2-.41,2.19-.41,1.27,0,1.91.68,1.91,2.05s-.91,2.1-2.73,2.19c-7.02,0-13.76-.09-20.23-.27-10.2,6.47-20.23,9.7-30.07,9.7-4.65,0-8.34-.87-11.07-2.6s-4.1-3.48-4.1-5.26.75-3.16,2.25-4.17c1.5-1,3.62-1.5,6.36-1.5,10.66,0,22.59.23,35.81.68,5.47-4.46,9.84-9.64,13.12-15.51,3.28-5.88,4.92-11.18,4.92-15.92,0-7.56-4.06-11.34-12.16-11.34-3.19,0-6.49.5-9.91,1.5-3.42,1-5.47,1.71-6.15,2.12s-1.12.61-1.3.61c-.55,0-.82-.39-.82-1.16s1.18-1.71,3.55-2.8c10.39-5.01,20.54-11.68,30.48-20.02,9.93-8.34,14.9-14.28,14.9-17.83,0-1.64-1.28-2.46-3.83-2.46-10.39.09-24.65,7.88-42.78,23.37-3.65,9.38-9.64,20.91-17.97,34.58-8.34,13.67-17.06,25.9-26.17,36.69-9.11,10.8-15.9,16.19-20.36,16.19-2.73,0-4.1-1.41-4.1-4.24,0-6.47,6.13-17.99,18.38-34.58,12.25-16.58,26.12-31.84,41.61-45.78,2.73-6.65,4.1-11.5,4.1-14.56s-.73-5.47-2.19-7.24c-1.46-1.78-3.6-3.08-6.42-3.9-4.46-1.18-9.18-1.78-14.14-1.78s-8.77.12-11.41.34c-2.64.23-5.86.68-9.64,1.37-3.78.68-6.86,1.87-9.22,3.55-2.37,1.69-3.55,3.83-3.55,6.42s1.27,4.6,3.83,6.01c2.55,1.41,5.67,2.39,9.36,2.94s7.36,1.14,11,1.78c3.64.64,6.74,1.89,9.29,3.76,2.55,1.87,3.83,4.49,3.83,7.86,0,.91-.2,1.37-.61,1.37s-.73-.14-.96-.41c-.23-.27-.62-.82-1.16-1.64-.82-1.18-2.03-2.1-3.62-2.73-1.59-.64-4.06-1.25-7.38-1.84-3.33-.59-6.47-1.23-9.43-1.91-2.96-.68-5.94-1.57-8.95-2.66-3.01-1.09-5.42-2.64-7.24-4.65-1.82-2-2.73-4.35-2.73-7.04s1.14-5.08,3.42-7.17c2.28-2.1,5.28-3.74,9.02-4.92,7.65-2.28,15.63-3.42,23.92-3.42,21.5,0,32.25,5.65,32.25,16.95,0,1-.23,2.51-.68,4.51,18.4-14.85,33.35-22.28,44.83-22.28,5.1,0,7.65,1.55,7.65,4.65,0,4.46-4.67,10.8-14.01,19-9.34,8.2-18.98,14.58-28.9,19.13ZM44.17,163.69c2.64,0,9.73-8.45,21.25-25.35,11.52-16.9,20.75-32.64,27.68-47.22-13.67,13.03-25.76,26.58-36.29,40.66-10.52,14.08-15.78,23.66-15.78,28.77,0,2.09,1.05,3.14,3.14,3.14ZM111,142.64l-24.74-.55c-7.02,0-10.52,1.05-10.52,3.14,0,1.18,1.18,2.3,3.55,3.35,2.37,1.05,5.1,1.57,8.2,1.57,8.11,0,15.94-2.5,23.51-7.52Z"
+          />
+        </svg>
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       COMPONENTE AMBIENTAL: CONFETI Y PÉTALOS ISTMEÑOS CAYENDO EN EL FONDO
+       (Solo activo en la segunda pantalla después de abrir la invitación)
+    ---------------------------------------------------------------------- */
+    function IstmoConfetti() {
+      const canvasRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let animationFrameId;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        // Paleta exacta de las flores bordadas + destellos dorados
+        const palette = [
+          "#E600A8", // Rosa magenta
+          "#FF6BD6", // Rosa claro
+          "#E62600", // Rojo fuego
+          "#FACC15", // Amarillo oro
+          "#A855F7", // Morado istmeño
+          "#2563EB", // Azul rey
+          "#D4AF37", // Oro filigrana
+          "#FCF6BA", // Destello dorado
+        ];
+
+        const createParticle = (startRandomY = false) => {
+          const shapeRoll = Math.random();
+          const shape = shapeRoll < 0.5 ? "petal" : shapeRoll < 0.82 ? "ribbon" : "spark";
+          return {
+            x: Math.random() * width,
+            y: startRandomY ? Math.random() * height : -18 - Math.random() * 60,
+            size: shape === "spark" ? 2 + Math.random() * 2.5 : 4.5 + Math.random() * 5.5,
+            speedY: 0.45 + Math.random() * 0.95,
+            speedX: (Math.random() - 0.5) * 0.45,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.012 + Math.random() * 0.02,
+            swayAmp: 0.35 + Math.random() * 0.85,
+            rotation: Math.random() * Math.PI * 2,
+            rotationSpeed: (Math.random() - 0.5) * 0.035,
+            tiltPhase: Math.random() * Math.PI * 2,
+            tiltSpeed: 0.025 + Math.random() * 0.035,
+            opacity: 0.35 + Math.random() * 0.48,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            shape,
+          };
+        };
+
+        let particles = [];
+
+        const resizeCanvas = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const targetCount = width < 640 ? 34 : 56;
+          if (particles.length === 0) {
+            particles = Array.from({ length: targetCount }, () => createParticle(true));
+          } else if (particles.length < targetCount) {
+            while (particles.length < targetCount) {
+              particles.push(createParticle(true));
+            }
+          } else if (particles.length > targetCount) {
+            particles.length = targetCount;
+          }
+        };
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        const render = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.swayPhase += p.swaySpeed;
+            p.tiltPhase += p.tiltSpeed;
+            p.rotation += p.rotationSpeed;
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(p.swayPhase) * p.swayAmp;
+
+            if (p.y > height + 24) {
+              particles[i] = createParticle(false);
+              continue;
+            }
+            if (p.x < -24) p.x = width + 20;
+            if (p.x > width + 24) p.x = -20;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            const flipScale = Math.cos(p.tiltPhase);
+            ctx.scale(1, Math.max(0.22, Math.abs(flipScale)));
+            ctx.globalAlpha = p.opacity;
+            ctx.fillStyle = p.color;
+
+            if (p.shape === "petal") {
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 0.72, p.size * 0.42, 0, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.shape === "ribbon") {
+              ctx.fillRect(-p.size * 0.65, -p.size * 0.25, p.size * 1.3, p.size * 0.5);
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size);
+              ctx.lineTo(p.size * 0.65, 0);
+              ctx.lineTo(0, p.size);
+              ctx.lineTo(-p.size * 0.65, 0);
+              ctx.closePath();
+              ctx.fill();
+            }
+
+            ctx.restore();
+          }
+
+          animationFrameId = window.requestAnimationFrame(render);
+        };
+
+        animationFrameId = window.requestAnimationFrame(render);
+
+        return () => {
+          window.removeEventListener("resize", resizeCanvas);
+          window.cancelAnimationFrame(animationFrameId);
+        };
+      }, []);
+
+      return (
+        <canvas
+          ref={canvasRef}
+          className="fixed inset-0 z-[5] pointer-events-none"
+          aria-hidden="true"
+        />
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       COMPONENTE PRINCIPAL: APP
+    ---------------------------------------------------------------------- */
+    function App() {
+      const [lang, setLang] = useState("es");
+      const [guestName, setGuestName] = useState("");
+      const [isOpen, setIsOpen] = useState(false);
+      const [isPlaying, setIsPlaying] = useState(false);
+      const [bgImageError, setBgImageError] = useState(false);
+      const [toastMsg, setToastMsg] = useState("");
+
+      const audioRef = useRef(null);
+      const toastTimerRef = useRef(null);
+
+      const t = TRANSLATIONS[lang];
+
+      const showToast = useCallback((message) => {
+        setToastMsg(message);
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = setTimeout(() => {
+          setToastMsg("");
+        }, 3200);
+      }, []);
+
+      useEffect(() => {
+        return () => {
+          if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        };
+      }, []);
+
+      /* PROTECCIÓN ANTI-ROBO: BLOQUEO DE CLIC DERECHO, SELECCIÓN Y ARRASTRE */
+      useEffect(() => {
+        const preventAction = (e) => {
+          e.preventDefault();
+          return false;
+        };
+
+        document.addEventListener("contextmenu", preventAction);
+        document.addEventListener("selectstart", preventAction);
+        document.addEventListener("dragstart", preventAction);
+
+        return () => {
+          document.removeEventListener("contextmenu", preventAction);
+          document.removeEventListener("selectstart", preventAction);
+          document.removeEventListener("dragstart", preventAction);
+        };
+      }, []);
+
+      /* EXTRACCIÓN DE NOMBRE POR URL (?n=Familia%20Garcia) */
+      useEffect(() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const rawName = params.get("n");
+          if (rawName && rawName.trim() !== "") {
+            let decoded = rawName;
+            try {
+              decoded = decodeURIComponent(rawName);
+            } catch (_) {
+              decoded = rawName;
+            }
+            setGuestName(decoded.trim());
+          }
+        } catch (err) {
+          console.error("Error leyendo parámetros de la URL:", err);
+        }
+      }, []);
+
+      /* REGLA ESTRICTA ANTI-BLOQUEO DE AUDIO AL ABRIR INVITACIÓN */
+      const handleOpenInvitation = () => {
+        if (audioRef.current) {
+          try {
+            const playPromise = audioRef.current.play();
+            if (playPromise !== undefined) {
+              playPromise
+                .then(() => setIsPlaying(true))
+                .catch((error) => {
+                  console.warn("Reproducción de audio pendiente o archivo no encontrado:", error);
+                  setIsPlaying(false);
+                });
+            }
+          } catch (error) {
+            console.warn("No se pudo iniciar el audio:", error);
+          }
+        }
+
+        setIsOpen(true);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      const toggleMusic = () => {
+        if (!audioRef.current) return;
+
+        if (isPlaying) {
+          audioRef.current.pause();
+          setIsPlaying(false);
+        } else {
+          try {
+            const playPromise = audioRef.current.play();
+            if (playPromise !== undefined) {
+              playPromise
+                .then(() => setIsPlaying(true))
+                .catch((err) => {
+                  console.warn("No se pudo reproducir el audio:", err);
+                  setIsPlaying(false);
+                });
+            }
+          } catch (err) {
+            console.warn("Error al intentar reproducir audio:", err);
+          }
+        }
+      };
+
+      const hasValidCoverUrl =
+        EVENT_CONFIG.coverPhotoUrl &&
+        !EVENT_CONFIG.coverPhotoUrl.includes("[LINK_DE_FOTO_PORTADA.jpg]") &&
+        !bgImageError;
+
+      return (
+        <div className="relative min-h-[100dvh] w-full bg-velvet text-gold-light font-sans overflow-x-hidden">
+          {/* Definiciones SVG compartidas */}
+          <IstmoFloralDefs />
+
+          {/* Confeti istmeño solo en la segunda pantalla */}
+          {isOpen && <IstmoConfetti />}
+
+          {/* Reproductor de audio global */}
+          <audio
+            ref={audioRef}
+            src={EVENT_CONFIG.audioSrc}
+            loop
+            preload="auto"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+          />
+
+          {/* Notificación flotante elegante (sin alert()) */}
+          {toastMsg && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-obsidian/95 border border-gold/55 text-gold-light text-xs font-sans tracking-wide shadow-[0_12px_35px_rgba(0,0,0,0.75)] backdrop-blur-md whitespace-nowrap max-w-[90vw] truncate"
+            >
+              {toastMsg}
+            </div>
+          )}
+
+          {/* TRADUCTOR SIMULADO (ES | EN) */}
+          <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50">
+            <button
+              type="button"
+              onClick={() => setLang((prev) => (prev === "es" ? "en" : "es"))}
+              aria-label="Cambiar idioma"
+              className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-velvet/75 backdrop-blur-md border border-gold/30 hover:border-gold/80 transition-all duration-300 text-[10px] tracking-[0.22em] uppercase text-gold-light/90 shadow-lg cursor-pointer"
+            >
+              <span className={lang === "es" ? "text-gold font-medium" : "text-gold-light/45"}>
+                ES
+              </span>
+              <span className="text-gold/40">|</span>
+              <span className={lang === "en" ? "text-gold font-medium" : "text-gold-light/45"}>
+                EN
+              </span>
+            </button>
+          </div>
+
+          {/* BOTÓN FLOTANTE DE MÚSICA (ECUALIZADOR) */}
+          <button
+            type="button"
+            onClick={toggleMusic}
+            aria-label={isPlaying ? t.musicPause : t.musicPlay}
+            title={isPlaying ? t.musicPause : t.musicPlay}
+            className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 flex items-center justify-center w-11 h-11 rounded-full bg-velvet/80 backdrop-blur-md border transition-all duration-300 shadow-[0_8px_25px_rgba(0,0,0,0.65)] cursor-pointer ${
+              isPlaying
+                ? "border-gold/75 shadow-[0_0_18px_rgba(212,175,55,0.28)]"
+                : "border-gold/30 hover:border-gold/65"
+            }`}
+          >
+            <div className={`flex items-end gap-[3px] h-4 ${isPlaying ? "eq-playing" : ""}`}>
+              <span className="eq-bar eq-bar-1" style={{ height: isPlaying ? undefined : "5px" }} />
+              <span className="eq-bar eq-bar-2" style={{ height: isPlaying ? undefined : "10px" }} />
+              <span className="eq-bar eq-bar-3" style={{ height: isPlaying ? undefined : "7px" }} />
+              <span className="eq-bar eq-bar-4" style={{ height: isPlaying ? undefined : "4px" }} />
+            </div>
+          </button>
+
+          {/* ===============================================================
+              VISTA 1: PORTADA / HERO DE ALTA COSTURA ISTMEÑA
+          ================================================================ */}
+          {!isOpen ? (
+            <section className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center px-5 py-28 sm:px-8 sm:py-20 overflow-hidden">
+              <div className="absolute inset-0 z-0">
+                {hasValidCoverUrl ? (
+                  <img
+                    src={EVENT_CONFIG.coverPhotoUrl}
+                    alt={`${EVENT_CONFIG.honoreeFirstName} ${EVENT_CONFIG.honoreeLastName}`}
+                    onError={() => setBgImageError(true)}
+                    className="w-full h-full object-cover object-center opacity-45 scale-105"
+                  />
+                ) : (
+                  <div
+                    className="w-full h-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 50% 42%, #18141E 0%, #0A090E 55%, #050507 100%)",
+                    }}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-b from-velvet/80 via-velvet/55 to-velvet/90" />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(circle at center, transparent 30%, rgba(6,6,8,0.85) 100%)",
+                  }}
+                />
+              </div>
+
+              <div className="pointer-events-none absolute inset-3 sm:inset-5 border border-gold/25 rounded-2xl z-10" />
+
+              <IstmoFloralCorner className="absolute top-0 left-0 w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 z-10 opacity-95" />
+              <IstmoFloralCorner className="absolute top-0 right-0 w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 z-10 opacity-95 -scale-x-100" />
+              <IstmoFloralCorner className="absolute bottom-0 left-0 w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 z-10 opacity-95 -scale-y-100" />
+              <IstmoFloralCorner className="absolute bottom-0 right-0 w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 z-10 opacity-95 -scale-x-100 -scale-y-100" />
+
+              <IstmoFloralGarland className="absolute top-1 left-1/2 -translate-x-1/2 w-44 sm:w-56 md:w-64 z-10 opacity-95" />
+              <IstmoFloralGarland className="absolute bottom-1 left-1/2 -translate-x-1/2 w-44 sm:w-56 md:w-64 z-10 opacity-95 -scale-y-100" />
+
+              <main className="relative z-20 flex flex-col items-center text-center max-w-2xl mx-auto">
+                <div className="animate-fade-up mb-5 sm:mb-7 relative flex items-center justify-center">
+                  <div className="w-[78px] h-[78px] sm:w-[92px] sm:h-[92px] rounded-full border border-dashed border-gold/70 flex items-center justify-center p-1.5 shadow-[0_0_24px_rgba(212,175,55,0.28)]">
+                    <div className="gold-coin w-full h-full rounded-full flex items-center justify-center relative p-1">
+                      <div className="w-full h-full rounded-full border border-[#6E4A08]/45 flex items-center justify-center">
+                        <span className="font-script coin-engraved-text text-[28px] sm:text-[34px] leading-none py-1 pr-1 select-none">
+                          GE
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="animate-fade-up delay-150 flex items-center justify-center gap-3 mb-2.5">
+                  <span className="h-[1px] w-7 sm:w-10 bg-gradient-to-r from-transparent to-gold/75" />
+                  <span className="font-display text-xs sm:text-sm font-medium tracking-[0.36em] uppercase text-gold-foil">
+                    {t.topTag}
+                  </span>
+                  <span className="h-[1px] w-7 sm:w-10 bg-gradient-to-l from-transparent to-gold/75" />
+                </div>
+
+                <p className="animate-fade-up delay-150 font-serif italic text-base sm:text-lg text-gold-light/85 mb-2 sm:mb-3">
+                  {t.celebrateLabel}
+                </p>
+
+                <h1 className="animate-fade-up delay-150 flex flex-col items-center">
+                  <span className="inline-block font-script text-gold-foil text-5xl sm:text-7xl md:text-8xl leading-[1.6] pt-6 pb-4 px-6 -my-3">
+                    {EVENT_CONFIG.honoreeFirstName}
+                  </span>
+                  <span className="font-display text-sm sm:text-lg md:text-xl tracking-[0.26em] uppercase text-gold-light/95 mt-0.5">
+                    {EVENT_CONFIG.honoreeLastName}
+                  </span>
+                </h1>
+
+                <GoldFiligreeDivider className="animate-fade-up delay-300 my-4 sm:my-7" />
+
+                {guestName && (
+                  <div className="animate-fade-up delay-300 mb-5 sm:mb-8 w-full max-w-md px-5 py-3.5 sm:px-6 sm:py-4 rounded-xl bg-velvet/65 backdrop-blur-md border border-gold/35 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+                    <p className="font-display text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-gold/85 mb-1.5">
+                      {t.speciallyFor}
+                    </p>
+                    <p className="font-serif italic text-2xl sm:text-3xl text-gold-light tracking-wide break-words">
+                      {guestName}
+                    </p>
+                  </div>
+                )}
+
+                <div className="animate-fade-up delay-500 mt-1">
+                  <button
+                    type="button"
+                    onClick={handleOpenInvitation}
+                    className="btn-shimmer relative overflow-hidden inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-10 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep text-velvet font-display font-semibold text-[11px] sm:text-sm tracking-[0.2em] sm:tracking-[0.26em] uppercase shadow-[0_10px_35px_rgba(212,175,55,0.32)] hover:shadow-[0_12px_42px_rgba(212,175,55,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                  >
+                    <span>{t.openBtn}</span>
+                    <svg
+                      className="w-3.5 h-3.5 sm:w-4 sm:h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </main>
+            </section>
+          ) : (
+            /* =============================================================
+               VISTA 2: INTERIOR DE LA INVITACIÓN (FASE 2 + LLUVIA DE SOBRES)
+            ============================================================== */
+            <div className="relative z-10 min-h-[100dvh] w-full bg-transparent overflow-x-hidden">
+              {/* Fondo sutil de terciopelo con halo cálido superior */}
+              <div
+                className="pointer-events-none fixed inset-0 -z-10"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.09) 0%, rgba(14,13,18,0.4) 45%, #060608 100%)",
+                }}
+              />
+
+              {/* ENCABEZADO EDITORIAL DE BIENVENIDA */}
+              <header className="relative pt-24 pb-16 sm:pt-28 sm:pb-24 px-5 sm:px-8 text-center">
+                <IstmoFloralGarland className="mx-auto w-44 sm:w-56 mb-6 opacity-90" />
+
+                <div className="animate-fade-up max-w-2xl mx-auto">
+                  <p className="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase text-gold/90 mb-3">
+                    {t.interiorWelcome}
+                  </p>
+
+                  {/* Padding amplio para que el degradado no recorte la G de Guadalupe */}
+                  <h1 className="font-script text-gold-foil text-5xl sm:text-7xl leading-[1.55] py-4 px-6 -my-3">
+                    {EVENT_CONFIG.honoreeFirstName}
+                  </h1>
+                  <p className="font-display text-xs sm:text-base tracking-[0.28em] uppercase text-gold-light/90 mt-1">
+                    {EVENT_CONFIG.honoreeLastName}
+                  </p>
+
+                  {guestName && (
+                    <div className="mt-6 inline-block px-6 py-2.5 rounded-full border border-gold/30 bg-obsidian/70 backdrop-blur-sm">
+                      <span className="font-display text-[10px] tracking-[0.24em] uppercase text-gold/80 mr-2">
+                        {t.speciallyFor}
+                      </span>
+                      <span className="font-serif italic text-xl text-gold-light">
+                        {guestName}
+                      </span>
+                    </div>
+                  )}
+
+                  <GoldFiligreeDivider className="my-8" />
+
+                  <p className="font-serif italic text-lg sm:text-2xl text-gold-light/85 leading-relaxed max-w-xl mx-auto">
+                    {t.interiorLead}
+                  </p>
+
+                  <div className="mt-10 flex flex-col items-center gap-2 text-gold/65">
+                    <span className="font-display text-[9px] tracking-[0.3em] uppercase">
+                      {t.scrollHint}
+                    </span>
+                    <svg
+                      className="w-4 h-4 animate-float-down"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </div>
+              </header>
+
+              {/* CUERPO CON AMPLIO AIRE ENTRE SECCIONES */}
+              <main className="relative z-10 flex flex-col gap-24 sm:gap-32 pb-24">
+                {/* 1. CUENTA REGRESIVA */}
+                <CountdownSection targetISO={EVENT_CONFIG.eventDateISO} t={t} />
+
+                <RevealOnScroll>
+                  <GoldFiligreeDivider />
+                </RevealOnScroll>
+
+                {/* 2. UBICACIÓN Y RECEPCIÓN (GPS NATIVO + CALENDARIO .ICS) */}
+                <LocationSection
+                  venue={EVENT_CONFIG.venue}
+                  lang={lang}
+                  t={t}
+                  onNotify={showToast}
+                />
+
+                <RevealOnScroll>
+                  <GoldFiligreeDivider />
+                </RevealOnScroll>
+
+                {/* 3. CÓDIGO DE VESTIMENTA */}
+                <DressCodeSection t={t} />
+
+                <RevealOnScroll>
+                  <GoldFiligreeDivider />
+                </RevealOnScroll>
+
+                {/* 4. SOCIAL Y REGALOS: LLUVIA DE SOBRES */}
+                <GiftRegistrySection t={t} />
+
+                <RevealOnScroll>
+                  <GoldFiligreeDivider />
+                </RevealOnScroll>
+
+                {/* 5. FASE 4: CIERRE Y CONFIRMACIÓN DIRECTA POR WHATSAPP */}
+                <RsvpWhatsAppSection whatsappUrl={EVENT_CONFIG.whatsappUrl} t={t} />
+              </main>
+
+              {/* PIE DE PÁGINA MINIMALISTA, MOTOR VIRAL Y FIRMA BAULIA */}
+              <footer className="relative z-10 border-t border-gold/15 bg-velvet/80 backdrop-blur-sm py-16 px-6 text-center">
+                <RevealOnScroll className="max-w-xl mx-auto flex flex-col items-center">
+                  <div className="w-12 h-12 rounded-full border border-dashed border-gold/60 flex items-center justify-center p-1 mb-5">
+                    <div className="gold-coin w-full h-full rounded-full flex items-center justify-center">
+                      <span className="font-script coin-engraved-text text-lg leading-none pr-0.5 select-none">
+                        GE
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="font-serif italic text-lg sm:text-xl text-gold-light/85 mb-8">
+                    “{t.footerQuote}”
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold-light hover:bg-gold/10 hover:border-gold font-display text-[10px] sm:text-[11px] tracking-[0.24em] uppercase transition-all duration-300 cursor-pointer"
+                  >
+                    <svg
+                      className="w-3.5 h-3.5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m12 19-7-7 7-7" />
+                      <path d="M19 12H5" />
+                    </svg>
+                    <span>{t.backToCover}</span>
+                  </button>
+
+                  {/* MOTOR VIRAL MINIMALISTA */}
+                  <div className="mt-14 pt-10 border-t border-gold/15 w-full flex flex-col items-center">
+                    <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-gold-light/45 mb-4">
+                      ¿Te gustó esta invitación?
+                    </p>
+
+                    <a
+                      href="https://baulia.com?utm_source=invitacion"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full border border-gold/65 bg-gold/10 hover:bg-gold hover:text-velvet text-gold font-display text-[10px] sm:text-[11px] tracking-[0.24em] uppercase shadow-[0_0_20px_rgba(212,175,55,0.16)] hover:shadow-[0_0_28px_rgba(212,175,55,0.4)] hover:scale-[1.03] transition-all duration-300"
+                    >
+                      <span>Crea la tuya</span>
+                    </a>
+
+                    {/* FIRMA Y LOGOTIPO OFICIAL DE BAULIA (LIBRE Y TRANSPARENTE) */}
+                    <div className="mt-9 flex justify-center">
+                      <a
+                        href="https://baulia.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visitar Baulia"
+                        className="inline-flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity duration-300"
+                      >
+                        <BauliaOfficialLogo />
+                      </a>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              </footer>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // Montaje seguro en React 18 (reemplaza automáticamente el preloader CSS puro)
+    const rootElement = document.getElementById("root");
+    const root = ReactDOM.createRoot(rootElement);
+    root.render(<App />);
+  </script>
+</body>
+</html>
